@@ -1,3 +1,4 @@
+
 cdef extern from "pyawaitable.h":
     ctypedef int (*PyAwaitable_Callback)(object awaitable, object result)
     ctypedef int (*PyAwaitable_Error)(object awaitable, object result)
@@ -37,9 +38,3 @@ cdef extern from "pyawaitable.h":
     void *PyAwaitable_GetArbValue(object awaitable, Py_ssize_t index)
 
     int PyAwaitable_AsyncWith(object aw, object ctx, PyAwaitable_Callback cb, PyAwaitable_Error err) except -1
-
-
-
-
-
-
