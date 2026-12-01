@@ -1,6 +1,7 @@
 from setuptools import setup, Extension
 from pathlib import Path
 from glob import glob
+from Cython.Build import cythonize
 
 NOT_FOUND = """pyawaitable.h wasn't found! It probably wasn't built.
 
@@ -26,5 +27,16 @@ if __name__ == "__main__":
                 include_dirs=[find_local_pyawaitable()],
                 extra_compile_args=["-O0", "-g3"]
             )
-        ]
+        ] + cythonize(
+            [
+                Extension(
+                    "_pyawaitable_cython_test",
+                    ["cython_module.pyx"],
+                    include_dirs=[find_local_pyawaitable()],
+                )
+            ],
+            include_path=[str(Path(__file__).parent.parent / "src")],
+            build_dir="build",
+            compiler_directives={"language_level": 3},
+        )
     )
