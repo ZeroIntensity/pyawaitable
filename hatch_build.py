@@ -4,13 +4,7 @@ PyAwaitable Vendoring Script
 
 import os
 from pathlib import Path
-from typing import Callable, TextIO, TypeVar
-
-try:
-    from typing import ParamSpec
-except ImportError:
-    # Let's hope it's installed!
-    from typing_extensions import ParamSpec
+from typing import Callable, ParamSpec, TextIO, TypeVar
 import re
 from contextlib import contextmanager
 import functools

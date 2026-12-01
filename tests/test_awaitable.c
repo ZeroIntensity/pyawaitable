@@ -41,6 +41,28 @@ test_awaitable_new(PyObject *self, PyObject *nothing)
 }
 
 static PyObject *
+test_free_with_no_memory(PyObject *self, PyObject *nothing)
+{
+    void *raw = PyMem_RawMalloc(16);
+    void *mem = PyMem_Malloc(16);
+    void *obj = PyObject_Malloc(16);
+    if (raw == NULL || mem == NULL || obj == NULL) {
+        PyMem_RawFree(raw);
+        PyMem_Free(mem);
+        PyObject_Free(obj);
+        return PyErr_NoMemory();
+    }
+
+    Test_SetNoMemory();
+    PyMem_RawFree(raw);
+    PyMem_Free(mem);
+    PyObject_Free(obj);
+    Test_UnSetNoMemory();
+
+    Py_RETURN_NONE;
+}
+
+static PyObject *
 test_set_result(PyObject *self, PyObject *nothing)
 {
     PyObject *awaitable = PyAwaitable_New();
@@ -178,6 +200,7 @@ test_add_await_expr(PyObject *self, PyObject *nothing)
 TESTS(awaitable) = {
     TEST_UTIL(generic_awaitable),
     TEST(test_awaitable_new),
+    TEST(test_free_with_no_memory),
     TEST(test_set_result),
     TEST_CORO(test_add_await),
     TEST_CORO(test_add_await_special_cases),
