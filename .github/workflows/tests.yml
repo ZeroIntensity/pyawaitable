@@ -45,9 +45,14 @@ jobs:
             matrix:
                 os: [ubuntu-latest, windows-latest, macos-latest]
                 python-version: ["3.9", "3.10", "3.11", "3.12", "3.13"]
+                exclude:  
+                    - python-version: "3.9"
+                      os: ubuntu-latest
+                include:
+                    - python-version: "3.9"
+                      os: ubuntu-24.04
         steps:
             - uses: actions/checkout@v3
-
             - name: Set up Python ${{ matrix.python-version }}
               uses: actions/setup-python@v4
               with:
