@@ -51,10 +51,10 @@ Test_SetNoMemory(void)
     alloc.ctx = &hook.raw;
     PyMem_SetAllocator(PYMEM_DOMAIN_RAW, &alloc);
 
-    alloc.ctx = &hook.raw;
+    alloc.ctx = &hook.mem;
     PyMem_SetAllocator(PYMEM_DOMAIN_MEM, &alloc);
 
-    alloc.ctx = &hook.raw;
+    alloc.ctx = &hook.obj;
     PyMem_SetAllocator(PYMEM_DOMAIN_OBJ, &alloc);
 }
 

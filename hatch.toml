@@ -18,14 +18,13 @@ os.environ['PYAWAITABLE_INCLUDE'] = pyawaitable.include(suppress_error=True)
 
 [build.hooks.custom]
 enable-by-default = true
-dependencies = ["typing_extensions~=4.14"]
 
 [envs.hatch-test]
 dependencies = ["pyawaitable_test @ {root:uri}/tests", "pytest~=8.4"]
 default-args = ["--verbose"]
 
 [[envs.hatch-test.matrix]]
-python = ["3.13", "3.12", "3.11", "3.10", "3.9"]
+python = ["3.15", "3.14", "3.13", "3.12", "3.11", "3.10"]
 
 [envs.test-build]
 dependencies = [

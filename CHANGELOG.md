@@ -2,6 +2,8 @@
 
 ## Unreleased
 
+-   Dropped support for Python 3.9.
+-   Added support for Python 3.14 and 3.15.
 -   Added `PyAwaitable_AddExpr`.
 -   Fix assertion failures when running in debug mode.
 

@@ -1,9 +1,9 @@
 #ifndef PYAWAITABLE_DIST_H
 #define PYAWAITABLE_DIST_H
 
-#if PY_MINOR_VERSION < 9
+#if PY_MINOR_VERSION < 10
 #error \
-    "Python 3.8 and older are no longer supported, please use Python 3.9 or newer."
+    "Python 3.9 and older are no longer supported, please use Python 3.10 or newer."
 #endif
 
 #ifdef _PYAWAITABLE_VENDOR

@@ -4,25 +4,6 @@
 #include <Python.h>
 #include <pyawaitable/dist.h>
 
-#ifndef Py_NewRef
-static inline PyObject *
-_PyAwaitable_NO_MANGLE(Py_NewRef)(PyObject *o)
-{
-    Py_INCREF(o);
-    return o;
-}
-
-#endif
-
-#ifndef Py_XNewRef
-static inline PyObject *
-_PyAwaitable_NO_MANGLE(Py_XNewRef)(PyObject *o)
-{
-    Py_XINCREF(o);
-    return o;
-}
-#endif
-
 #if PY_VERSION_HEX < 0x030c0000
 static PyObject *
 _PyAwaitable_NO_MANGLE(PyErr_GetRaisedException)(void)
